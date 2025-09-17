@@ -1,0 +1,9 @@
+FROM python
+WORKDIR /backend
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+# Copy rest of the source code
+COPY . .
+EXPOSE 5000
+# host=0.0.0.0 so it’s accessible outside container
+CMD ["flask", "run", "--host=0.0.0.0", "--port=5000"]

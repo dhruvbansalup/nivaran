@@ -1,0 +1,8 @@
+FROM python
+WORKDIR /ai_layer
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+# Copy rest of the source code
+COPY . .
+
+## Add code for expose and CMD

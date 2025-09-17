@@ -1,0 +1,58 @@
+services:
+#   mongo:
+#     image: mongo
+#     container_name: mongo
+#     restart: always
+#     ports:
+#       - "27017:27017"
+
+#   redis:
+#     image: redis:7-alpine
+#     container_name: redis
+#     restart: always
+#     ports:
+#       - "6379:6379"
+
+  # celery:
+  #   build:
+  #     context: ./backend
+  #     dockerfile: dockerfile
+  #   container_name: celery_worker
+  #   depends_on:
+  #     - backend
+  #     - redis
+
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: dockerfile
+    container_name: backend
+    env_file:
+      - ./backend/.env
+    restart: always
+    ports:
+      - "5000:5000"
+    # depends_on:
+    #   - mongo
+    #   - redis
+
+  # ai_layer:
+  #   build:
+  #     context: ./ai_layer
+  #     dockerfile: dockerfile
+  #   container_name: ai_layer
+  #   restart: always
+  
+  web:
+    build:
+      context: ./web
+      dockerfile: dockerfile
+    container_name: web
+    env_file:
+      - ./web/.env
+    restart: always
+    ports:
+      - 5173:5173
+    # depends_on:
+    #   - backend
