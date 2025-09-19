@@ -4,5 +4,6 @@ COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 # Copy rest of the source code
 COPY . .
-
-## Add code for expose and CMD
+EXPOSE 8000
+# Run the application
+CMD ["python", "app.py"]
