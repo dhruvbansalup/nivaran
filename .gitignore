@@ -16,3 +16,5 @@ build/
 .DS_Store
 .vscode
 
+#mongo_data
+mongo_instance_local_data/
