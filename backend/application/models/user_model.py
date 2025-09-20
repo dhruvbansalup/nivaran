@@ -7,10 +7,3 @@ class User(Document):
     meta = {
         'collection': 'users',
     }
-
-    def to_dict(self):
-        return {
-            "id": str(self.id),
-            "name": self.name,
-            "email": self.email
-        }

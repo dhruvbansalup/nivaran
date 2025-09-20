@@ -1,17 +1,12 @@
 from flask import Flask, jsonify
-from flask_restful import Api
 import mongoengine as me
 
 from .config import FlaskConfig, MongoEngineConfig
-from .api import UserResource
+from .api import register_blueprints
 
 def create_app():
     app = Flask(__name__)
     app.config.from_object(FlaskConfig)
-    
-    api=Api(app)
-
-    api.add_resource(UserResource, "/api/users/")
 
     me.connect(
         db=MongoEngineConfig.DB,
@@ -22,7 +17,8 @@ def create_app():
         authentication_source=MongoEngineConfig.AUTH_SOURCE
     )
 
-    
+    register_blueprints(app)
+
     @app.route('/')
     def home():
         return jsonify({
@@ -30,8 +26,15 @@ def create_app():
             'status': 'running'
         })
 
-    @app.route('/health')
-    def health():
-        return jsonify({'status': 'healthy', 'service': 'backend'})
+    @app.route('/routes')
+    def list_routes():
+        routes = []
+        for rule in app.url_map.iter_rules():
+            routes.append({
+                'endpoint': rule.endpoint,
+                'methods': list(rule.methods),
+                'url': str(rule)
+            })
+        return jsonify(routes)
     
     return app
