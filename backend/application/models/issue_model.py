@@ -3,27 +3,36 @@ from datetime import datetime
 
 class Issue(Document):
     title=StringField(required=True)
+    description = StringField()
     category=StringField(required=True)
-    sub_category=StringField(required=True)
+    sub_category=StringField()
+
     priority=StringField(choices=['low', 'medium', 'high', 'critical'], default='low')
     severity=IntField(min_value=1, max_value=5, default=1)
+    
     address=StringField(required=True)
-    coordinates=PointField(required=True)
+    location = PointField()  # GeoJSON { "type": "Point", "coordinates": [lng, lat] }
+
     image_url=URLField()
     video_url=URLField()
-    status=StringField(choices=['submitted', 'acknowledged', 'inprogress', 'resolved'], default='submitted')
+    
+    status = EnumField(
+        choices=["pending", "in_review", "assigned", "in_progress", "resolved", "rejected"],
+        default="pending"
+    )
     upvotes=IntField(default=0)
+    
     created_at=DateTimeField(default=datetime.utcnow)
     updated_at=DateTimeField(default=datetime.utcnow)
 
-    user_id=ReferenceField('User') # each issue references one user
-    assigned_dept=ReferenceField('Department') # each issue refrences one department
-    assigned_official=ReferenceField('User') # each issue refrences one official in user
+    citizen = ReferenceField(User, required=True)
+    assigned_dept=ReferenceField('Department')
+    assigned_official=ReferenceField('User')
 
     meta = {
         'collection': 'issues',
         'indexes': [
-            {'fields': ['coordinates'], 'type': '2dsphere'}
+            {'fields': ['location'], 'type': '2dsphere'}
         ]
     }
 
