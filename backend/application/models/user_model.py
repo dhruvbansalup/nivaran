@@ -1,4 +1,5 @@
 from mongoengine import *
+from datetime import datetime
 
 class User(Document):
     name=StringField(required=True)
@@ -11,8 +12,8 @@ class User(Document):
     address=StringField(required=True)
     pin=StringField(required=True)
     coordinates=PointField(required=True)
-    created_at=DateTimeField(default=datetime.now())
-    updated_at=DateTimeField(default=datetime.now())
+    created_at=DateTimeField(default=datetime.utcnow)
+    updated_at=DateTimeField(default=datetime.utcnow)
 
     meta = {
         'collection': 'users',
